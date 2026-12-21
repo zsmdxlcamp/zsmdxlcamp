@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 雪邦佛曲营 · 真善美的旋律协作专页</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Noto Sans SC 字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warmbg: '#FAF8F5',
+            pine: {
+              DEFAULT: '#2F5D50',
+              light: '#3E7666',
+              dark: '#22453B',
+              soft: '#EBF2EF'
+            },
+            amberwarm: {
+              DEFAULT: '#C88A3B',
+              light: '#DFAA63',
+              soft: '#FBF3E6'
+            },
+            stonewarm: '#ECE7DF'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2D3330;
+      font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    }
+    /* 自定义滚动条，保持柔和观感 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2EEE8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9C1B5;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2F5D50;
+    }
+    .tab-btn-active {
+      background-color: #2F5D50;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(47, 93, 80, 0.22);
+    }
+    .tab-btn-inactive {
+      background-color: #FFFFFF;
+      color: #4A5550;
+      border: 1px solid #E5DFD5;
+    }
+    .tab-btn-inactive:hover {
+      background-color: #EBF2EF;
+      color: #2F5D50;
+      border-color: #BFD4CC;
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(47, 93, 80, 0.08), 0 4px 10px -4px rgba(0, 0, 0, 0.04);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-pine/20 selection:text-pine">
+
+  <!-- =========================================================
+       顶部导航栏 (Sticky Header)
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stonewarm shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- 品牌与标题 -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-pine flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-bold text-pine tracking-tight">2027 雪邦佛曲营</h1>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amberwarm-soft text-amberwarm border border-amberwarm/25">Sepang · 3天2夜</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">真善美的旋律团队 · 节目与课程协作专页</p>
+          </div>
+        </div>
+
+        <!-- 三个快捷操作按钮 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="top-sheet-link" href="#" target="_blank" rel="noopener noreferrer" onclick="handleExternalLink(event, 'masterSheetUrl', '总控 Google Sheet')"
+             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-pine-soft text-pine hover:bg-pine hover:text-white transition-colors">
+            <span>📊</span>
+            <span>总控 Google Sheet</span>
+          </a>
+          <a id="top-drive-link" href="#" target="_blank" rel="noopener noreferrer" onclick="handleExternalLink(event, 'masterDriveUrl', 'Google Drive 资料库')"
+             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-amberwarm-soft text-amberwarm hover:bg-amberwarm hover:text-white transition-colors">
+            <span>📁</span>
+            <span>Google Drive 资料库</span>
+          </a>
+          <button type="button" onclick="openSettingsModal()"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-stonewarm text-gray-700 hover:border-pine hover:text-pine transition-colors">
+            <span>⚙️</span>
+            <span>同步与链接设置</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5个主要标签页导航 -->
+      <nav class="mt-3.5 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="主导航">
+        <button type="button" data-tab="overview" onclick="switchTab('overview')" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all tab-btn-active">
+          🏡 营会总览
+        </button>
+        <button type="button" data-tab="schedule" onclick="switchTab('schedule')" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all tab-btn-inactive">
+          📅 活动流程与导师
+        </button>
+        <button type="button" data-tab="progress" onclick="switchTab('progress')" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all tab-btn-inactive">
+          📋 各组进展与 KIV
+        </button>
+        <button type="button" data-tab="rfi" onclick="switchTab('rfi')" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all tab-btn-inactive">
+          💬 提问与回复 (RFI &amp; FAQ)
+        </button>
+        <button type="button" data-tab="chords" onclick="switchTab('chords')" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all tab-btn-inactive">
+          🎵 和弦谱与教学资料
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       主内容区 (Main Content)
+  ========================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- =======================================================
+         TAB 1: 营会总览
+    ======================================================== -->
+    <section id="tab-overview" class="tab-panel animate-fade space-y-6">
+      <!-- 欢迎横幅 -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pine via-pine to-pine-dark text-white p-6 sm:p-8 shadow-md">
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-amber-100 mb-3">
+            ✨ 雪邦佛曲营 · 筹备与导师资讯总入口
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">以乐传法，声声相续</h2>
+          <p class="mt-2.5 text-sm sm:text-base text-emerald-50/90 leading-relaxed">
+            本专页供<strong>真善美的旋律团队导师、节目与课程组</strong>及<strong>雪邦佛教会主办方</strong>共同查阅。即使未参与前期筹备会议的导师，也可在此快速掌握三天两夜流程、早晚课佛曲、和弦谱与待确认事项（KIV）。
+          </p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <button type="button" onclick="switchTab('schedule')" class="px-4 py-2.5 rounded-xl bg-amberwarm hover:bg-amberwarm-light text-white text-sm font-medium shadow-sm transition-colors">
+              查看三天完整流程 →
+            </button>
+            <button type="button" onclick="switchTab('rfi')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-medium backdrop-blur-sm transition-colors">
+              前往提问区 (RFI)
+            </button>
+          </div>
+        </div>
+        <!-- 装饰圆环 -->
+        <div class="hidden md:block absolute -right-12 -bottom-16 w-64 h-64 rounded-full border-[28px] border-white/5 pointer-events-none"></div>
+        <div class="hidden md:block absolute right-16 -top-12 w-36 h-36 rounded-full bg-amberwarm/20 blur-2xl pointer-events-none"></div>
+      </div>
+
+      <!-- 营会核心信息卡片 -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-pine flex items-center gap-2">
+            <span>📌</span> 营会核心资讯
+          </h3>
+          <span class="text-xs text-gray-500">标注「KIV」之项目待主办方进一步确认</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-stonewarm shadow-sm card-hover">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-gray-500">营会名称</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-amberwarm-soft text-amberwarm font-medium">名称待定 / KIV</span>
+            </div>
+            <p class="mt-2 text-base font-bold text-gray-800">2027 雪邦佛曲营</p>
+            <p class="mt-1 text-xs text-gray-500">雪邦区青年佛曲学习与弘法体验营</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-stonewarm shadow-sm card-hover">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-gray-500">营期与天数</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-amberwarm-soft text-amberwarm font-medium">具体日期 KIV</span>
+            </div>
+            <p class="mt-2 text-base font-bold text-gray-800">2027年 · 三天两夜</p>
+            <p class="mt-1 text-xs text-gray-500">Day 1 10:00 报到 — Day 3 15:30 离营</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-stonewarm shadow-sm card-hover">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-gray-500">主办单位</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-amberwarm-soft text-amberwarm font-medium">KIV 协作确认中</span>
+            </div>
+            <p class="mt-2 text-base font-bold text-gray-800">雪邦佛教会</p>
+            <p class="mt-1 text-xs text-gray-500">统筹招生、场地、膳食、音响、摄影与宣传</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-pine/25 shadow-sm card-hover bg-gradient-to-br from-white to-pine-soft/40">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-pine">节目与课程协办</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-pine text-white font-medium">我方主责</span>
+            </div>
+            <p class="mt-2 text-base font-bold text-pine">真善美的旋律团队</p>
+            <p class="mt-1 text-xs text-gray-600">负责整体流程设计、导师授课、带动唱、团康与成果音乐会</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-stonewarm shadow-sm card-hover">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-gray-500">目标营员人数 &amp; 报名费</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-amberwarm-soft text-amberwarm font-medium">待主办方确认 KIV</span>
+            </div>
+            <p class="mt-2 text-base font-bold text-gray-800">待定（KIV）</p>
+            <p class="mt-1 text-xs text-gray-500">人数与年龄层确认后将细化分组与教学难度</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-stonewarm shadow-sm card-hover">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-gray-500">核心特色环节</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-pine-soft text-pine font-medium">已规划</span>
+            </div>
+            <p class="mt-2 text-base font-bold text-gray-800">佛曲教唱 · 营火会 · 成果音乐会</p>
+            <p class="mt-1 text-xs text-gray-500">含早晚课佛曲、带动唱跳、无尽灯与学生呈现</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 营会宗旨与课程核心简介 -->
+      <div class="bg-white rounded-3xl p-6 border border-stonewarm shadow-sm">
+        <h3 class="text-lg font-bold text-pine flex items-center gap-2 mb-4">
+          <span>🪷</span> 营会宗旨与课程核心
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-warmbg border border-stonewarm/70">
+            <div class="text-xl mb-2">🎶</div>
+            <h4 class="font-bold text-gray-800 text-sm">推广佛曲弘法</h4>
+            <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+              通过《用马来西亚的佛曲来说爱你》与佛曲赏析，让营员感受佛曲所传达的慈悲与正向力量。
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-warmbg border border-stonewarm/70">
+            <div class="text-xl mb-2">🎤</div>
+            <h4 class="font-bold text-gray-800 text-sm">歌唱、乐器与带动能力</h4>
+            <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+              结合歌唱练习、带动唱跳与活动带领技巧，培养具备舞台表达与团队协作能力的曲弘青年。
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-warmbg border border-stonewarm/70">
+            <div class="text-xl mb-2">🙏</div>
+            <h4 class="font-bold text-gray-800 text-sm">早晚课佛曲熏修</h4>
+            <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+              教唱《赞佛歌》《三皈依》《普贤十愿》《赞佛偈》《晨祷》《慈心颂》等早晚课曲目，融入日常修持。
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-warmbg border border-stonewarm/70">
+            <div class="text-xl mb-2">🌟</div>
+            <h4 class="font-bold text-gray-800 text-sm">实践与成果呈现</h4>
+            <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+              通过分组彩排、营火会、无尽灯及《与愿起飞》学生呈现音乐会，将三天所学化为动人的舞台实践。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Drive 协作资料库入口网格 -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <h3 class="text-lg font-bold text-pine flex items-center gap-2">
+            <span>📁</span> Google Drive 协作资料库（7大组别 + 总控）
+          </h3>
+          <button type="button" onclick="openSettingsModal()" class="text-xs text-pine hover:underline self-start sm:self-auto">
+            ⚙️ 在设置中配置各文件夹链接
+          </button>
+        </div>
+        <div id="drive-folders-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- 由 JS 动态渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 2: 活动流程与导师
+    ======================================================== -->
+    <section id="tab-schedule" class="tab-panel hidden animate-fade space-y-6">
+      <!-- 顶部筛选与同步状态条 -->
+      <div class="bg-white rounded-3xl p-5 border border-stonewarm shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-pine flex items-center gap-2">
+              <span>📅</span> 三天两夜活动流程表（雪邦 2027）
+            </h2>
+            <p class="text-xs text-gray-500 mt-0.5">供导师与各组快速查阅时间、环节细节、场地与负责 PIC</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="schedule-sync-badge" class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-pine-soft text-pine font-medium">
+              <span class="w-2 h-2 rounded-full bg-pine"></span>
+              内置雪邦默认流程
+            </span>
+            <button type="button" onclick="syncAllFromSheets()" class="text-xs px-3 py-1.5 rounded-xl bg-warmbg hover:bg-stonewarm text-gray-700 font-medium border border-stonewarm transition-colors">
+              🔄 刷新同步
+            </button>
+          </div>
+        </div>
+
+        <!-- Day 切换 + 搜索 + 分类筛选 -->
+        <div class="flex flex-col lg:flex-row gap-3 pt-1">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-day="all" onclick="setScheduleDay('all')" class="day-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-pine text-white">全部 (3天)</button>
+            <button type="button" data-day="Day 1" onclick="setScheduleDay('Day 1')" class="day-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-warmbg text-gray-700 hover:bg-pine-soft">Day 1</button>
+            <button type="button" data-day="Day 2" onclick="setScheduleDay('Day 2')" class="day-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-warmbg text-gray-700 hover:bg-pine-soft">Day 2</button>
+            <button type="button" data-day="Day 3" onclick="setScheduleDay('Day 3')" class="day-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-warmbg text-gray-700 hover:bg-pine-soft">Day 3</button>
+          </div>
+
+          <div class="flex-1 flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <input id="schedule-search" type="text" oninput="renderSchedule()" placeholder="搜索活动、曲目、导师或备注..."
+                     class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-stonewarm bg-warmbg/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine/30 focus:border-pine" />
+              <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+            </div>
+            <select id="schedule-category" onchange="renderSchedule()"
+                    class="px-3 py-2 text-sm rounded-xl border border-stonewarm bg-warmbg/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine/30 focus:border-pine">
+              <option value="全部">全部分类</option>
+              <option value="课程与分享">课程与分享</option>
+              <option value="带动与歌唱">带动与歌唱</option>
+              <option value="早晚课与仪式">早晚课与仪式</option>
+              <option value="团康与活动">团康与活动</option>
+              <option value="膳食与作息">膳食与作息</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 流程表格容器 -->
+      <div id="schedule-container" class="space-y-5">
+        <!-- 由 JS 动态渲染 -->
+      </div>
+
+      <!-- 出席导师与 PIC 一览表 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stonewarm shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold text-pine flex items-center gap-2">
+              <span>👩‍🏫</span> 出席导师与 PIC 一览表
+            </h3>
+            <p class="text-xs text-gray-500 mt-0.5">记录导师负责环节、三天出席安排及留宿/用餐需求（本地自动保存，支持导出 CSV）</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="exportMentorsCSV()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-warmbg hover:bg-stonewarm text-gray-700 border border-stonewarm transition-colors">
+              ⬇️ 导出 CSV
+            </button>
+            <button type="button" onclick="toggleMentorForm()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-pine hover:bg-pine-light text-white shadow-sm transition-colors">
+              + 登记 / 新增导师
+            </button>
+          </div>
+        </div>
+
+        <!-- 新增导师折叠表单 -->
+        <form id="mentor-form" onsubmit="addMentor(event)" class="hidden p-4 rounded-2xl bg-warmbg border border-stonewarm space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">导师 / PIC 姓名 *</label>
+              <input id="mentor-name" type="text" required placeholder="例如：林导师" class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm bg-white focus:outline-none focus:border-pine" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">负责环节 / 专长 *</label>
+              <input id="mentor-role" type="text" required placeholder="例如：歌唱教唱 / 吉他伴奏" class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm bg-white focus:outline-none focus:border-pine" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">出席天数</label>
+              <div class="flex items-center gap-3 pt-1.5 text-sm">
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input id="mentor-d1" type="checkbox" checked class="rounded text-pine focus:ring-pine" /> Day 1</label>
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input id="mentor-d2" type="checkbox" checked class="rounded text-pine focus:ring-pine" /> Day 2</label>
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input id="mentor-d3" type="checkbox" checked class="rounded text-pine focus:ring-pine" /> Day 3</label>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">留宿 / 用餐备注</label>
+              <input id="mentor-note" type="text" placeholder="例如：需留宿、全素" class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm bg-white focus:outline-none focus:border-pine" />
+            </div>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="toggleMentorForm()" class="px-3.5 py-1.5 rounded-xl text-xs font-medium text-gray-600 hover:bg-stonewarm">取消</button>
+            <button type="submit" class="px-4 py-1.5 rounded-xl text-xs font-medium bg-pine text-white hover:bg-pine-light">确认登记</button>
+          </div>
+        </form>
+
+        <!-- 导师列表 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-stonewarm text-xs text-gray-500 bg-warmbg/60">
+                <th class="py-3 px-3 rounded-tl-xl font-medium">导师 / PIC</th>
+                <th class="py-3 px-3 font-medium">负责环节 / 专长</th>
+                <th class="py-3 px-3 font-medium">出席天数</th>
+                <th class="py-3 px-3 font-medium">留宿 / 用餐备注</th>
+                <th class="py-3 px-3 rounded-tr-xl font-medium text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="mentors-tbody" class="divide-y divide-stonewarm/70">
+              <!-- 由 JS 动态渲染 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 3: 各组进展与 KIV
+    ======================================================== -->
+    <section id="tab-progress" class="tab-panel hidden animate-fade space-y-6">
+      <!-- 总体进度与筛选 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stonewarm shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-pine flex items-center gap-2">
+              <span>📋</span> 各组进展与 KIV 追踪表
+            </h2>
+            <p class="text-xs text-gray-500 mt-0.5">点击任意项目的「状态标签」即可快速切换进度（自动保存在本地浏览器）</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-xs text-gray-500">总体完成度</div>
+              <div id="overall-progress-text" class="text-base font-bold text-pine">0%</div>
+            </div>
+            <div class="w-32 h-2.5 bg-warmbg rounded-full overflow-hidden border border-stonewarm">
+              <div id="overall-progress-bar" class="h-full bg-pine rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7组筛选按钮 -->
+        <div id="progress-group-filters" class="flex flex-wrap gap-2 pt-1">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+
+      <!-- 进展表格 -->
+      <div class="bg-white rounded-3xl border border-stonewarm shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-warmbg/80 border-b border-stonewarm text-xs text-gray-500">
+                <th class="py-3.5 px-4 font-medium whitespace-nowrap">组别</th>
+                <th class="py-3.5 px-4 font-medium">负责事项</th>
+                <th class="py-3.5 px-4 font-medium">准备详情</th>
+                <th class="py-3.5 px-4 font-medium whitespace-nowrap">截止日期</th>
+                <th class="py-3.5 px-4 font-medium whitespace-nowrap">负责人</th>
+                <th class="py-3.5 px-4 font-medium whitespace-nowrap">状态（点击切换）</th>
+              </tr>
+            </thead>
+            <tbody id="progress-tbody" class="divide-y divide-stonewarm/70">
+              <!-- 由 JS 渲染 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 4: 提问与回复 (RFI & FAQ)
+    ======================================================== -->
+    <section id="tab-rfi" class="tab-panel hidden animate-fade space-y-6">
+      <!-- 上半部：RFI/FAQ 列表 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stonewarm shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-pine flex items-center gap-2">
+              <span>💬</span> 筹备提问与常见解答（RFI &amp; FAQ）
+            </h2>
+            <p class="text-xs text-gray-500 mt-0.5">供导师、节目组与雪邦佛教会主办方记录待确认问题与正式回复</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" data-rfi-filter="全部" onclick="setRfiFilter('全部')" class="rfi-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-pine text-white">全部</button>
+            <button type="button" data-rfi-filter="待回复" onclick="setRfiFilter('待回复')" class="rfi-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-warmbg text-gray-700 hover:bg-amberwarm-soft">待回复</button>
+            <button type="button" data-rfi-filter="已解答" onclick="setRfiFilter('已解答')" class="rfi-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-warmbg text-gray-700 hover:bg-pine-soft">已解答</button>
+            <button type="button" onclick="exportRfiCSV()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-warmbg hover:bg-stonewarm text-gray-700 border border-stonewarm">⬇️ 导出 CSV</button>
+          </div>
+        </div>
+
+        <div id="rfi-list" class="space-y-3">
+          <!-- 由 JS 动态渲染 -->
+        </div>
+      </div>
+
+      <!-- 下半部：内嵌提交新问题表单 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stonewarm shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-pine">✍️ 提交新问题 / 筹备建议</h3>
+            <p class="text-xs text-gray-500 mt-0.5">提交后将立即显示在上方列表；若已在设置中绑定 Google Apps Script，将自动同步写入 Google Sheet</p>
+          </div>
+          <a id="rfi-gform-link" href="#" target="_blank" rel="noopener noreferrer" onclick="handleExternalLink(event, 'rfiFormUrl', 'Google Form 提问表')"
+             class="text-xs text-amberwarm hover:underline font-medium">
+            ↗ 或打开 Google Form 提交
+          </a>
+        </div>
+
+        <form id="rfi-form" onsubmit="submitNewRfi(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">相关组别 *</label>
+              <select id="rfi-group" required class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm bg-warmbg/50 focus:bg-white focus:outline-none focus:border-pine">
+                <option value="节目+课程">节目+课程</option>
+                <option value="秘书+财政">秘书+财政 (KIV)</option>
+                <option value="膳食">膳食 (KIV)</option>
+                <option value="场地">场地 (KIV)</option>
+                <option value="音响">音响 (KIV)</option>
+                <option value="摄影">摄影 (KIV)</option>
+                <option value="宣传">宣传 (KIV)</option>
+                <option value="总体统筹">总体统筹</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">提问人 *</label>
+              <input id="rfi-asker" type="text" required placeholder="例如：歌唱组导师 / 节目组" class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm bg-warmbg/50 focus:bg-white focus:outline-none focus:border-pine" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">活动 / 事项 *</label>
+              <input id="rfi-topic" type="text" required placeholder="例如：营火会场地与安全" class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm bg-warmbg/50 focus:bg-white focus:outline-none focus:border-pine" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">建议 / 提问内容 *</label>
+            <textarea id="rfi-question" rows="3" required placeholder="请详细描述您的问题、需求或建议..." class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm bg-warmbg/50 focus:bg-white focus:outline-none focus:border-pine"></textarea>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-pine hover:bg-pine-light text-white text-sm font-medium shadow-sm transition-colors">
+              提交提问
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 5: 和弦谱与教学资料
+    ======================================================== -->
+    <section id="tab-chords" class="tab-panel hidden animate-fade space-y-6">
+      <!-- 曲目筛选与列表 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stonewarm shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-pine flex items-center gap-2">
+              <span>🎵</span> 雪邦佛曲营 · 和弦谱与教学资料库
+            </h2>
+            <p class="text-xs text-gray-500 mt-0.5">收录早晚课佛曲、带动唱、主题课程及成果音乐会所需乐谱与音频链接</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="exportChordsCSV()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-warmbg hover:bg-stonewarm text-gray-700 border border-stonewarm">
+              ⬇️ 导出曲目 CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- 分类筛选 + 搜索 -->
+        <div class="flex flex-col lg:flex-row gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-chord-cat="全部" onclick="setChordCategory('全部')" class="chord-cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-pine text-white">全部</button>
+            <button type="button" data-chord-cat="早晚课佛曲" onclick="setChordCategory('早晚课佛曲')" class="chord-cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-warmbg text-gray-700 hover:bg-pine-soft">早晚课佛曲</button>
+            <button type="button" data-chord-cat="带动唱与主题曲" onclick="setChordCategory('带动唱与主题曲')" class="chord-cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-warmbg text-gray-700 hover:bg-pine-soft">带动唱与主题曲</button>
+            <button type="button" data-chord-cat="课程与分享" onclick="setChordCategory('课程与分享')" class="chord-cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-warmbg text-gray-700 hover:bg-pine-soft">课程与分享</button>
+            <button type="button" data-chord-cat="成果音乐会" onclick="setChordCategory('成果音乐会')" class="chord-cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-warmbg text-gray-700 hover:bg-pine-soft">成果音乐会</button>
+          </div>
+          <div class="relative flex-1 lg:max-w-xs lg:ml-auto">
+            <input id="chord-search" type="text" oninput="renderChords()" placeholder="搜索曲名或调性..."
+                   class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-stonewarm bg-warmbg/60 focus:bg-white focus:outline-none focus:border-pine" />
+            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 曲谱卡片网格 -->
+        <div id="chords-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+
+      <!-- 上传 / 新增和弦谱链接表单 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stonewarm shadow-sm">
+        <h3 class="text-base font-bold text-pine mb-1">📤 上传 / 新增和弦谱链接</h3>
+        <p class="text-xs text-gray-500 mb-4">请先将 PDF/图片谱档上传至 Google Drive「02 节目+课程」文件夹，再将共享链接登记于此</p>
+
+        <form id="chord-form" onsubmit="addChordItem(event)" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">曲名 *</label>
+              <input id="chord-title" type="text" required placeholder="例如：约定陪你" class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm bg-warmbg/50 focus:bg-white focus:outline-none focus:border-pine" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">分类 *</label>
+              <select id="chord-cat" required class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm bg-warmbg/50 focus:bg-white focus:outline-none focus:border-pine">
+                <option value="早晚课佛曲">早晚课佛曲</option>
+                <option value="带动唱与主题曲">带动唱与主题曲</option>
+                <option value="课程与分享">课程与分享</option>
+                <option value="成果音乐会">成果音乐会</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">调性 (Key)</label>
+              <input id="chord-key" type="text" placeholder="例如：C / G / 原调" class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm bg-warmbg/50 focus:bg-white focus:outline-none focus:border-pine" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">资料类型</label>
+              <input id="chord-type" type="text" placeholder="例如：和弦谱 PDF / 简谱 / 伴奏音频" class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm bg-warmbg/50 focus:bg-white focus:outline-none focus:border-pine" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Google Drive 谱档链接</label>
+              <input id="chord-url" type="url" placeholder="https://drive.google.com/..." class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm bg-warmbg/50 focus:bg-white focus:outline-none focus:border-pine" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">备注</label>
+              <input id="chord-note" type="text" placeholder="例如：Day 1 教唱用 / 吉他 Capo 2" class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm bg-warmbg/50 focus:bg-white focus:outline-none focus:border-pine" />
+            </div>
+          </div>
+          <div class="flex justify-end pt-1">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-pine hover:bg-pine-light text-white text-sm font-medium shadow-sm transition-colors">
+              登记新曲谱
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="border-t border-stonewarm bg-white/80 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+      <div>2027 雪邦佛曲营 · 真善美的旋律团队协作专页（静态单页 · 适用于 GitHub Pages）</div>
+      <div>提示：如需写死永久链接，请直接编辑 HTML 文件顶部的 <code class="px-1.5 py-0.5 rounded bg-warmbg text-pine">DEFAULT_CONFIG</code></div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       弹窗 1: 同步与链接设置 Modal
+  ========================================================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-stonewarm overflow-hidden">
+      <div class="px-6 py-4 border-b border-stonewarm flex items-center justify-between bg-warmbg/60">
+        <div>
+          <h3 class="text-base font-bold text-pine">⚙️ 同步与链接设置</h3>
+          <p class="text-xs text-gray-500 mt-0.5">配置 Google Drive 文件夹与 Google Sheet「发布到网络 (CSV)」同步链接</p>
+        </div>
+        <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-full hover:bg-stonewarm flex items-center justify-center text-gray-500">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-sm">
+        <!-- 主链接 -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-pine">1. 总控与资料库主链接</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">总控 Google Sheet 链接</label>
+              <input id="cfg-masterSheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/..." class="w-full px-3 py-2 text-xs rounded-xl border border-stonewarm focus:outline-none focus:border-pine" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Google Drive 总文件夹链接</label>
+              <input id="cfg-masterDriveUrl" type="url" placeholder="https://drive.google.com/drive/folders/..." class="w-full px-3 py-2 text-xs rounded-xl border border-stonewarm focus:outline-none focus:border-pine" />
+            </div>
+          </div>
+        </div>
+
+        <!-- CSV 实时同步链接 -->
+        <div class="space-y-3 pt-2 border-t border-stonewarm">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-pine">2. Google Sheet CSV 实时同步链接（可选）</h4>
+            <span class="text-[11px] text-gray-400">文件 → 分享 → 发布到网络 → CSV</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">活动流程 CSV 链接</label>
+              <input id="cfg-scheduleCsv" type="url" placeholder="...output=csv" class="w-full px-3 py-2 text-xs rounded-xl border border-stonewarm focus:outline-none focus:border-pine" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">导师名单 CSV 链接</label>
+              <input id="cfg-mentorsCsv" type="url" placeholder="...output=csv" class="w-full px-3 py-2 text-xs rounded-xl border border-stonewarm focus:outline-none focus:border-pine" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">各组进展 CSV 链接</label>
+              <input id="cfg-progressCsv" type="url" placeholder="...output=csv" class="w-full px-3 py-2 text-xs rounded-xl border border-stonewarm focus:outline-none focus:border-pine" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">RFI / FAQ CSV 链接</label>
+              <input id="cfg-rfiCsv" type="url" placeholder="...output=csv" class="w-full px-3 py-2 text-xs rounded-xl border border-stonewarm focus:outline-none focus:border-pine" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">和弦谱目录 CSV 链接</label>
+              <input id="cfg-chordsCsv" type="url" placeholder="...output=csv" class="w-full px-3 py-2 text-xs rounded-xl border border-stonewarm focus:outline-none focus:border-pine" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Apps Script 写入接口（可选）</label>
+              <input id="cfg-appsScriptUrl" type="url" placeholder="https://script.google.com/macros/s/..." class="w-full px-3 py-2 text-xs rounded-xl border border-stonewarm focus:outline-none focus:border-pine" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium text-gray-600 mb-1">RFI Google Form 备用提交链接（可选）</label>
+              <input id="cfg-rfiFormUrl" type="url" placeholder="https://docs.google.com/forms/..." class="w-full px-3 py-2 text-xs rounded-xl border border-stonewarm focus:outline-none focus:border-pine" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 各组 Drive 文件夹链接 -->
+        <div class="space-y-3 pt-2 border-t border-stonewarm">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-pine">3. 各组 Google Drive 文件夹链接（可选）</h4>
+          <div id="cfg-drive-inputs" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- 由 JS 生成 -->
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-stonewarm bg-warmbg/60 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="syncAllFromSheets()" class="px-4 py-2 rounded-xl text-xs font-medium bg-amberwarm hover:bg-amberwarm-light text-white shadow-sm transition-colors">
+          🔄 立即从 Google Sheet 同步
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-gray-600 hover:bg-stonewarm">取消</button>
+          <button type="button" onclick="saveSettings()" class="px-5 py-2 rounded-xl text-xs font-medium bg-pine hover:bg-pine-light text-white shadow-sm">保存设置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       弹窗 2: 回复 RFI Modal
+  ========================================================== -->
+  <div id="reply-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-stonewarm overflow-hidden">
+      <div class="px-6 py-4 border-b border-stonewarm flex items-center justify-between bg-warmbg/60">
+        <h3 class="text-base font-bold text-pine">💬 添加 / 编辑回复</h3>
+        <button type="button" onclick="closeReplyModal()" class="w-8 h-8 rounded-full hover:bg-stonewarm flex items-center justify-center text-gray-500">✕</button>
+      </div>
+      <form onsubmit="saveRfiReply(event)" class="p-6 space-y-4">
+        <input type="hidden" id="reply-rfi-id" />
+        <div class="p-3 rounded-xl bg-warmbg text-xs text-gray-600" id="reply-rfi-preview"></div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">回复内容 *</label>
+          <textarea id="reply-text" rows="4" required placeholder="输入正式回复或最新进展..." class="w-full px-3 py-2 text-sm rounded-xl border border-stonewarm focus:outline-none focus:border-pine"></textarea>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeReplyModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-gray-600 hover:bg-stonewarm">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-medium bg-pine hover:bg-pine-light text-white">保存回复</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast 提示框（替代 alert） -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-pine text-white text-sm shadow-xl transition-all">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">操作成功</span>
+  </div>
+
+  <!-- =========================================================
+       JavaScript 核心逻辑
+  ========================================================== -->
+  <script>
+    /**
+     * =================================================================
+     * DEFAULT_CONFIG：上传到 GitHub Pages 前，可直接在此填写永久链接
+     * =================================================================
+     */
+    const DEFAULT_CONFIG = {
+      masterSheetUrl: '',   // 总控 Google Sheet 链接
+      masterDriveUrl: '',   // Google Drive 总文件夹链接
+      scheduleCsv: '',      // 活动流程 Google Sheet 发布为 CSV 的链接
+      mentorsCsv: '',       // 导师名单 CSV 链接
+      progressCsv: '',      // 各组进展 CSV 链接
+      rfiCsv: '',           // RFI / FAQ CSV 链接
+      chordsCsv: '',        // 和弦谱目录 CSV 链接
+      appsScriptUrl: '',    // 可选：Google Apps Script Web App POST 写入接口
+      rfiFormUrl: '',       // 可选：Google Form 提问链接
+      driveFolders: {
+        master: '',         // 00 总控追踪表
+        secFin: '',         // 01 秘书 + 财政
+        progCurr: '',       // 02 节目 + 课程
+        meal: '',           // 03 膳食 / 香积
+        venue: '',          // 04 场地
+        audio: '',          // 05 音响
+        photo: '',          // 06 摄影
+        promo: ''           // 07 宣传
+      }
+    };
+
+    // 7大组别 + 总控资料库元数据
+    const DRIVE_FOLDERS_META = [
+      {
+        key: 'master',
+        code: '00',
+        name: '总控追踪表',
+        icon: '📊',
+        role: '总控核心',
+        roleStyle: 'bg-pine text-white',
+        desc: '总览、三天流程、导师名单、RFI提问、和弦谱目录、营员统计与纠察表'
+      },
+      {
+        key: 'secFin',
+        code: '01',
+        name: '秘书 + 财政',
+        icon: '📝',
+        role: '主办方协作 / KIV',
+        roleStyle: 'bg-amberwarm-soft text-amberwarm',
+        desc: '报名表、18岁以下家长同意书、预算与财务收支、营员手册'
+      },
+      {
+        key: 'progCurr',
+        code: '02',
+        name: '节目 + 课程',
+        icon: '🎼',
+        role: '我方主责',
+        roleStyle: 'bg-pine-soft text-pine border border-pine/25',
+        desc: '三天详细流程、导师教案、和弦谱库、团康与营火会、成果音乐会'
+      },
+      {
+        key: 'meal',
+        code: '03',
+        name: '膳食 / 香积',
+        icon: '🥣',
+        role: '主办方协作 / KIV',
+        roleStyle: 'bg-amberwarm-soft text-amberwarm',
+        desc: '素食菜单、早膳/午斋/药石及茶点时间表、过敏与特殊饮食备注'
+      },
+      {
+        key: 'venue',
+        code: '04',
+        name: '场地',
+        icon: '🏛️',
+        role: '主办方协作 / KIV',
+        roleStyle: 'bg-amberwarm-soft text-amberwarm',
+        desc: '大殿/讲堂/分组练习室分配、寮房安单、打板与大出坡安排'
+      },
+      {
+        key: 'audio',
+        code: '05',
+        name: '音响',
+        icon: '🎚️',
+        role: 'KIV · 重点对接',
+        roleStyle: 'bg-amberwarm text-white',
+        desc: '麦位/乐器收音清单、调音台与投影PPT、对讲机分配'
+      },
+      {
+        key: 'photo',
+        code: '06',
+        name: '摄影',
+        icon: '📷',
+        role: '主办方协作 / KIV',
+        roleStyle: 'bg-amberwarm-soft text-amberwarm',
+        desc: '重点拍摄清单、成果音乐会录影、结业礼「点滴回顾」影片'
+      },
+      {
+        key: 'promo',
+        code: '07',
+        name: '宣传',
+        icon: '📣',
+        role: '主办方协作 / KIV',
+        roleStyle: 'bg-amberwarm-soft text-amberwarm',
+        desc: '主视觉海报、招生文案、社媒倒数与各地转发排程'
+      }
+    ];
+
+    // 严格依据雪邦 2027 流程的默认三天行程
+    const DEFAULT_SCHEDULE = [
+      // Day 1
+      { day: 'Day 1', time: '1000', title: '报到 & 安单', category: '膳食与作息', venue: '报到处 / 寮房', pic: '秘书组 / 场地组 (KIV)', note: '领取名牌与营员资料，安顿行李' },
+      { day: 'Day 1', time: '1030', title: '简报 & 入营', category: '早晚课与仪式', venue: '主讲堂', pic: '营长 / 节目组', note: '介绍营规、安全须知与三天行程' },
+      { day: 'Day 1', time: '1045', title: '破冰 + 自我成长', category: '团康与活动', venue: '主讲堂', pic: '真善美的旋律团队', note: '拉近营员距离，建立小组默契' },
+      { day: 'Day 1', time: '1130', title: '小组交流', category: '团康与活动', venue: '分组空间', pic: '各组带队 / 助教', note: '小组互相认识、选出组长' },
+      { day: 'Day 1', time: '1200', title: '午斋', category: '膳食与作息', venue: '斋堂', pic: '膳食组 (KIV)', note: '素食午斋' },
+      { day: 'Day 1', time: '1300', title: '真善美的旋律团队简介 + Open mic 开唱咯！', category: '课程与分享', venue: '主讲堂', pic: '真善美的旋律团队', note: '团队介绍与轻松开唱暖场' },
+      { day: 'Day 1', time: '1345', title: '教唱早晚课佛曲：赞佛歌、三皈依、普贤十愿、赞佛偈、晨祷、慈心颂', category: '早晚课与仪式', venue: '主讲堂', pic: '歌唱 / 伴奏导师', note: '请准备歌词投影与和弦谱' },
+      { day: 'Day 1', time: '1430', title: '为生活点like：佛曲带动&教唱环节（1）［1430-1530 带动唱跳 / 1530-1600 歌唱］', category: '带动与歌唱', venue: '主讲堂', pic: '带动唱 & 歌唱导师', note: '前半段带动唱跳，后半段歌唱教唱' },
+      { day: 'Day 1', time: '1600', title: '间休 / 茶点', category: '膳食与作息', venue: '茶点区', pic: '膳食组 (KIV)', note: '稍作休息与补水' },
+      { day: 'Day 1', time: '1630', title: '为生活点like：佛曲带动&教唱环节（2）［1630-1715 歌唱 / 1715-1800 带动唱跳］', category: '带动与歌唱', venue: '主讲堂', pic: '歌唱 & 带动唱导师', note: '前半段歌唱，后半段带动唱跳' },
+      { day: 'Day 1', time: '1800', title: '药石 & 盥洗', category: '膳食与作息', venue: '斋堂 / 寮房', pic: '膳食组 (KIV)', note: '晚餐与梳洗' },
+      { day: 'Day 1', time: '1930', title: '点：课程1：用马来西亚的佛曲来说爱你（若需要间休，导师自行安排）', category: '课程与分享', venue: '主讲堂', pic: '课程1 导师', note: '需音响与投影配合，间休由导师灵活掌控' },
+      { day: 'Day 1', time: '2130', title: '晚课、回向：慈经定课、赞佛歌、三皈依、普贤十愿', category: '早晚课与仪式', venue: '大殿 / 主讲堂', pic: '维那 / 导师', note: '全体庄严晚课与回向' },
+      { day: 'Day 1', time: '2200', title: '心得报告 + 回馈', category: '团康与活动', venue: '分组空间', pic: '小组组长 / 导师', note: '首日学习分享与回馈' },
+      { day: 'Day 1', time: '2220', title: '梳洗、练习、自由活动', category: '膳食与作息', venue: '寮房 / 练习区', pic: '纠察组 (KIV)', note: '自由练习请留意音量' },
+      { day: 'Day 1', time: '2300', title: '打板、熄灯 & 大禁', category: '膳食与作息', venue: '寮房', pic: '场地 / 纠察组 (KIV)', note: '准时熄灯养息' },
+
+      // Day 2
+      { day: 'Day 2', time: '0630', title: '打板、早觉、起床、盥洗', category: '膳食与作息', venue: '寮房', pic: '场地 / 纠察组 (KIV)', note: '准时起身整理内务' },
+      { day: 'Day 2', time: '0700', title: '早课：赞佛偈、心经定课、晨祷', category: '早晚课与仪式', venue: '大殿 / 主讲堂', pic: '维那 / 导师', note: '晨间共修' },
+      { day: 'Day 2', time: '0730', title: '青春幼苗：早操 + 带动唱', category: '带动与歌唱', venue: '户外广场 / 讲堂', pic: '带动唱导师', note: '活力晨操与带动唱' },
+      { day: 'Day 2', time: '0830', title: '早膳 & 盥洗', category: '膳食与作息', venue: '斋堂', pic: '膳食组 (KIV)', note: '素食早餐' },
+      { day: 'Day 2', time: '0930', title: '四重恩：课程2 - 佛曲有buff 这young 好？！', category: '课程与分享', venue: '主讲堂', pic: '课程2 导师', note: '互动式主题课程' },
+      { day: 'Day 2', time: '1030', title: '真善美的旋律：介绍与分享：这是真善美的旋律', category: '课程与分享', venue: '主讲堂', pic: '真善美的旋律团队', note: '团队故事与佛曲创作分享' },
+      { day: 'Day 2', time: '1100', title: '心圆满：导师佛曲分享会：约定陪你', category: '课程与分享', venue: '主讲堂', pic: '全体出席导师', note: '导师现场演绎与心得交流' },
+      { day: 'Day 2', time: '1200', title: '午斋', category: '膳食与作息', venue: '斋堂', pic: '膳食组 (KIV)', note: '素食午斋' },
+      { day: 'Day 2', time: '1300', title: '大休息', category: '膳食与作息', venue: '寮房', pic: '纠察组 (KIV)', note: '午间养息' },
+      { day: 'Day 2', time: '1330', title: '为生活点like：佛曲带动&教唱环节（3）［1330-1430 带动唱跳 / 1430-1600 歌唱］', category: '带动与歌唱', venue: '主讲堂', pic: '带动唱 & 歌唱导师', note: '深化巩固曲目与动作' },
+      { day: 'Day 2', time: '1600', title: '间休 / 茶点', category: '膳食与作息', venue: '茶点区', pic: '膳食组 (KIV)', note: '茶点补充体力' },
+      { day: 'Day 2', time: '1630', title: '我不怕：团康游戏', category: '团康与活动', venue: '广场 / 大厅', pic: '团康 PIC', note: '团队协作与趣味挑战' },
+      { day: 'Day 2', time: '1800', title: '药石', category: '膳食与作息', venue: '斋堂', pic: '膳食组 (KIV)', note: '晚餐' },
+      { day: 'Day 2', time: '1900', title: '约定陪你：营火会', category: '团康与活动', venue: '户外场地 (KIV)', pic: '节目组 / 场地音响', note: '需提前确认场地安全、灯光与音响' },
+      { day: 'Day 2', time: '2015', title: '下一季，再来：无尽灯 + 分享回馈 + 慈心颂', category: '早晚课与仪式', venue: '主讲堂 / 大殿', pic: '节目组 / 导师', note: '需准备电子蜡烛/传灯物资' },
+      { day: 'Day 2', time: '2115', title: '晚课、回向：慈经定课、赞佛歌、三皈依、普贤十愿', category: '早晚课与仪式', venue: '大殿 / 主讲堂', pic: '维那 / 导师', note: '晚课共修' },
+      { day: 'Day 2', time: '2145', title: '心得报告 + 回馈', category: '团康与活动', venue: '分组空间', pic: '小组组长 / 导师', note: '第二日沉淀与分享' },
+      { day: 'Day 2', time: '2210', title: '盥洗、练习、自由活动', category: '膳食与作息', venue: '寮房 / 练习区', pic: '纠察组 (KIV)', note: '可为明日音乐会做准备' },
+      { day: 'Day 2', time: '2300', title: '打板、熄灯 & 大禁', category: '膳食与作息', venue: '寮房', pic: '场地 / 纠察组 (KIV)', note: '准时熄灯' },
+
+      // Day 3
+      { day: 'Day 3', time: '0630', title: '打板、早觉、起床、盥洗', category: '膳食与作息', venue: '寮房', pic: '场地 / 纠察组 (KIV)', note: '打包整理个人物品' },
+      { day: 'Day 3', time: '0700', title: '早课：赞佛偈、心经定课、晨祷', category: '早晚课与仪式', venue: '大殿 / 主讲堂', pic: '维那 / 导师', note: '第三日早课' },
+      { day: 'Day 3', time: '0730', title: '青春幼苗：早操 + 带动唱', category: '带动与歌唱', venue: '户外广场 / 讲堂', pic: '带动唱导师', note: '晨间带动唱' },
+      { day: 'Day 3', time: '0815', title: '抽签大会、活动宣传', category: '团康与活动', venue: '主讲堂', pic: '节目组', note: '决定音乐会出场顺序及后续活动宣传' },
+      { day: 'Day 3', time: '0830', title: '早膳、盥洗', category: '膳食与作息', venue: '斋堂', pic: '膳食组 (KIV)', note: '素食早餐' },
+      { day: 'Day 3', time: '1000', title: 'Together we build a home : music appreciation', category: '课程与分享', venue: '主讲堂', pic: '音乐赏析导师', note: '佛曲与音乐赏析课程' },
+      { day: 'Day 3', time: '1100', title: '自行分组练习及彩排时间', category: '带动与歌唱', venue: '主讲堂 & 分组室', pic: '各组导师 / 音响组', note: '各组轮流上台走位与试音' },
+      { day: 'Day 3', time: '1200', title: '午斋', category: '膳食与作息', venue: '斋堂', pic: '膳食组 (KIV)', note: '素食午斋' },
+      { day: 'Day 3', time: '1300', title: '与愿起飞：学生呈现音乐会（闭幕 + 结业礼 + 大合照 + 点滴回顾）', category: '课程与分享', venue: '主讲堂', pic: '全体导师 / 音响摄影', note: '摄影组协助播放点滴回顾影片与拍摄大合照' },
+      { day: 'Day 3', time: '1430', title: '收拾行李 + 大出坡', category: '膳食与作息', venue: '全营区', pic: '场地组 / 全体营员', note: '恢复场地整洁，检查遗留物品' },
+      { day: 'Day 3', time: '1530', title: '离营', category: '膳食与作息', venue: '大门口', pic: '秘书组 / 全体筹委', note: '欢送营员平安赋归' }
+    ];
+
+    // 默认导师列表
+    const DEFAULT_MENTORS = [
+      { id: 1, name: '课程1 导师（待定）', role: '用马来西亚的佛曲来说爱你', d1: true, d2: false, d3: false, note: '需确认交通与留宿' },
+      { id: 2, name: '课程2 导师（待定）', role: '四重恩：佛曲有buff 这young 好？！', d1: false, d2: true, d3: false, note: '需确认午斋安排' },
+      { id: 3, name: '带动唱导师组', role: '为生活点like / 青春幼苗早操', d1: true, d2: true, d3: true, note: '全程参与，全素' },
+      { id: 4, name: '歌唱与伴奏导师组', role: '早晚课佛曲教唱 / 分享会 / 彩排指导', d1: true, d2: true, d3: true, note: '需自备吉他/键盘（待确认）' }
+    ];
+
+    // 默认各组进展与 KIV
+    const DEFAULT_PROGRESS = [
+      { id: 1, group: '节目+课程', task: '三天两夜细部流程 (Run-down)', detail: '落实各环节串场、主持人与导师分工', deadline: '2027-05', pic: '真善美的旋律团队', status: '进行中' },
+      { id: 2, group: '节目+课程', task: '早晚课与带动唱曲目定案', detail: '整理歌词PPT、和弦谱与伴奏音档上传 Drive', deadline: '2027-06', pic: '课程组', status: '进行中' },
+      { id: 3, group: '节目+课程', task: '营火会与无尽灯流程设计', detail: '确认传灯物资清单与户外/雨天备案', deadline: '2027-06', pic: '节目组', status: '待对接' },
+      { id: 4, group: '秘书+财政', task: '确认营期日期、目标人数与报名费', detail: '待雪邦佛教会主办方定案后启动报名表', deadline: 'KIV', pic: '主办方 (KIV)', status: 'KIV 待主办方确认' },
+      { id: 5, group: '膳食', task: '确认素食餐单与茶点时段', detail: '对接流程表中的早膳、午斋、药石与下午茶时间', deadline: 'KIV', pic: '主办方 (KIV)', status: 'KIV 待主办方确认' },
+      { id: 6, group: '场地', task: '主讲堂、分组练习室与寮房分配', detail: '确认各组练习空间及营火会可用场地', deadline: 'KIV', pic: '主办方 (KIV)', status: 'KIV 待主办方确认' },
+      { id: 7, group: '音响', task: '音响设备清单与乐器收音对接', detail: '核对麦克风支数、音箱、DI Box、投影与对讲机', deadline: 'KIV', pic: '主办方 + 节目组', status: '待对接' },
+      { id: 8, group: '摄影', task: '拍摄清单与结业礼点滴回顾影片', detail: '安排 Day 3 结业礼播放剪辑影片及大合照', deadline: 'KIV', pic: '主办方 (KIV)', status: 'KIV 待主办方确认' },
+      { id: 9, group: '宣传', task: '主视觉海报与招生宣传排程', detail: '确认营会正式名称后制作海报与社媒文案', deadline: 'KIV', pic: '主办方 (KIV)', status: 'KIV 待主办方确认' }
+    ];
+
+    // 默认 6 条贴合雪邦佛曲营的 RFI / FAQ
+    const DEFAULT_RFI = [
+      {
+        id: 101,
+        group: '秘书+财政',
+        topic: '营员人数与年龄层确认',
+        asker: '节目+课程组',
+        question: '请问本次雪邦佛曲营预计招收多少位营员？年龄层分布大概是中学生为主还是大专/社会青年？以便导师调整课程深度与分组数量。',
+        reply: '',
+        status: '待回复'
+      },
+      {
+        id: 102,
+        group: '音响',
+        topic: '音响与乐器器材清单',
+        asker: '真善美的旋律团队',
+        question: '场地现有多少支无线/有线麦克风？是否备有电钢琴/键盘音箱、乐器收音线材（DI Box）及谱架？',
+        reply: '',
+        status: '待回复'
+      },
+      {
+        id: 103,
+        group: '场地',
+        topic: '主讲堂与分组练习室空间',
+        asker: '课程组',
+        question: 'Day 3 早上 11:00 有分组练习时间，请问除了主讲堂外，是否另有 3–4 间独立课室或角落可供各组同时练习且互不干扰？',
+        reply: '',
+        status: '待回复'
+      },
+      {
+        id: 104,
+        group: '膳食',
+        topic: '早晚课与斋堂礼仪须知',
+        asker: '节目组',
+        question: '请问雪邦佛教会在早晚课仪轨及用斋（过堂/自助素食）方面是否有特定规定需要提前向营员与导师说明？',
+        reply: '',
+        status: '待回复'
+      },
+      {
+        id: 105,
+        group: '场地',
+        topic: '营火会与无尽灯场地安全',
+        asker: '节目组',
+        question: 'Day 2 晚上 19:00 营火会是否允许在户外进行？若遇雨天是否有室内备案？无尽灯环节建议使用电子蜡烛还是明火？',
+        reply: '建议无尽灯优先采用电子蜡烛以确保安全与清洁，营火会户外场地待场地组进一步确认。',
+        status: '已解答'
+      },
+      {
+        id: 106,
+        group: '秘书+财政',
+        topic: '出席导师交通与住宿安排',
+        asker: '导师协调',
+        question: '外地或跨日出席的导师，主办方是否提供道场寮房留宿或附近住宿安排？以便我们提早统计导师名单。',
+        reply: '',
+        status: '待回复'
+      }
+    ];
+
+    // 默认和弦谱与教学资料（严格对应雪邦流程曲目）
+    const DEFAULT_CHORDS = [
+      { id: 1, title: '赞佛歌', category: '早晚课佛曲', key: '原调', type: '和弦谱 / 歌词', url: '', note: 'Day 1 教唱 & 晚课' },
+      { id: 2, title: '三皈依', category: '早晚课佛曲', key: '原调', type: '和弦谱 / 歌词', url: '', note: 'Day 1 教唱 & 晚课' },
+      { id: 3, title: '普贤十愿', category: '早晚课佛曲', key: '原调', type: '和弦谱 / 歌词', url: '', note: 'Day 1 教唱 & 晚课' },
+      { id: 4, title: '赞佛偈', category: '早晚课佛曲', key: '原调', type: '歌词 / 简谱', url: '', note: '早课曲目' },
+      { id: 5, title: '晨祷', category: '早晚课佛曲', key: '原调', type: '和弦谱 / 歌词', url: '', note: '早课曲目' },
+      { id: 6, title: '慈心颂', category: '早晚课佛曲', key: '原调', type: '和弦谱 / 歌词', url: '', note: '无尽灯 & 教唱曲目' },
+      { id: 7, title: '心经定课', category: '早晚课佛曲', key: '定课', type: '经文投影 PPT', url: '', note: 'Day 2 & Day 3 早课' },
+      { id: 8, title: '慈经定课', category: '早晚课佛曲', key: '定课', type: '经文投影 PPT', url: '', note: 'Day 1 & Day 2 晚课' },
+      { id: 9, title: '用马来西亚的佛曲来说爱你', category: '课程与分享', key: '待补充', type: '课程 PPT / 音频', url: '', note: 'Day 1 19:30 课程1' },
+      { id: 10, title: '这是真善美的旋律', category: '课程与分享', key: '待补充', type: '和弦谱 / 分享资料', url: '', note: 'Day 2 10:30 团队介绍与分享' },
+      { id: 11, title: '约定陪你', category: '带动唱与主题曲', key: '待补充', type: '和弦谱 / 伴奏', url: '', note: '导师分享会 & 营火会主题' },
+      { id: 12, title: '为生活点like', category: '带动唱与主题曲', key: '待补充', type: '带动唱动作 / 和弦谱', url: '', note: '佛曲带动&教唱环节（1–3）' },
+      { id: 13, title: '青春幼苗', category: '带动唱与主题曲', key: '待补充', type: '早操视频 / 音频', url: '', note: 'Day 2 & Day 3 早操带动唱' },
+      { id: 14, title: '我不怕', category: '带动唱与主题曲', key: '待补充', type: '和弦谱 / 活动音频', url: '', note: 'Day 2 16:30 团康游戏主题' },
+      { id: 15, title: '与愿起飞', category: '成果音乐会', key: '待补充', type: '总谱 / 伴奏', url: '', note: 'Day 3 13:00 学生呈现音乐会' }
+    ];
+
+    // =========================================================
+    // 全局状态与本地存储管理
+    // =========================================================
+    const STORAGE_KEYS = {
+      config: 'sepang2027_config_v1',
+      mentors: 'sepang2027_mentors_v1',
+      progress: 'sepang2027_progress_v1',
+      rfi: 'sepang2027_rfi_v1',
+      chords: 'sepang2027_chords_v1'
+    };
+
+    let appConfig = loadFromStorage(STORAGE_KEYS.config, DEFAULT_CONFIG);
+    let scheduleData = [...DEFAULT_SCHEDULE];
+    let mentorsData = loadFromStorage(STORAGE_KEYS.mentors, DEFAULT_MENTORS);
+    let progressData = loadFromStorage(STORAGE_KEYS.progress, DEFAULT_PROGRESS);
+    let rfiData = loadFromStorage(STORAGE_KEYS.rfi, DEFAULT_RFI);
+    let chordsData = loadFromStorage(STORAGE_KEYS.chords, DEFAULT_CHORDS);
+
+    let currentScheduleDay = 'all';
+    let currentProgressGroup = '全部';
+    let currentRfiFilter = '全部';
+    let currentChordCategory = '全部';
+
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return JSON.parse(JSON.stringify(fallback));
+        const parsed = JSON.parse(raw);
+        if (key === STORAGE_KEYS.config) {
+          return {
+            ...fallback,
+            ...parsed,
+            driveFolders: { ...fallback.driveFolders, ...(parsed.driveFolders || {}) }
+          };
+        }
+        return parsed;
+      } catch (e) {
+        console.warn('读取本地缓存失败:', e);
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveToStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        console.warn('写入本地缓存失败:', e);
+      }
+    }
+
+    // =========================================================
+    // Toast 通知（严禁使用 alert / confirm）
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg, icon = '✅') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // 外部链接点击检测
+    function handleExternalLink(e, configKey, label, driveSubKey = null) {
+      const url = driveSubKey ? (appConfig.driveFolders && appConfig.driveFolders[driveSubKey]) : appConfig[configKey];
+      if (!url || !url.trim()) {
+        e.preventDefault();
+        showToast(`尚未配置「${label}」链接，请先在设置中填写`, '⚙️');
+        openSettingsModal();
+      }
+    }
+
+    // =========================================================
+    // Tab 切换
+    // =========================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('tab-btn-active', isActive);
+        btn.classList.toggle('tab-btn-inactive', !isActive);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // TAB 1: 渲染 Google Drive 资料库网格
+    // =========================================================
+    function renderDriveFolders() {
+      const grid = document.getElementById('drive-folders-grid');
+      grid.innerHTML = DRIVE_FOLDERS_META.map(item => {
+        const url = (appConfig.driveFolders && appConfig.driveFolders[item.key]) || '';
+        const hasLink = Boolean(url.trim());
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-stonewarm shadow-sm card-hover flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">${item.icon}</span>
+                  <div>
+                    <div class="text-[11px] font-semibold text-gray-400">FOLDER ${item.code}</div>
+                    <h4 class="font-bold text-gray-800 text-sm">${item.name}</h4>
+                  </div>
+                </div>
+                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0 ${item.roleStyle}">${item.role}</span>
+              </div>
+              <p class="text-xs text-gray-500 mt-2.5 leading-relaxed">${item.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stonewarm/60">
+              <a href="${hasLink ? escapeAttr(url) : '#'}" target="_blank" rel="noopener noreferrer"
+                 onclick="handleExternalLink(event, null, '${item.code} ${item.name}', '${item.key}')"
+                 class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors ${hasLink ? 'bg-pine-soft text-pine hover:bg-pine hover:text-white' : 'bg-warmbg text-gray-500 hover:bg-stonewarm'}">
+                <span>${hasLink ? '打开 Google Drive 文件夹 ↗' : '待配置文件夹链接 ⚙️'}</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // TAB 2: 活动流程与导师渲染
+    // =========================================================
+    function setScheduleDay(day) {
+      currentScheduleDay = day;
+      document.querySelectorAll('.day-filter-btn').forEach(btn => {
+        const active = btn.dataset.day === day;
+        btn.className = `day-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors ${active ? 'bg-pine text-white shadow-sm' : 'bg-warmbg text-gray-700 hover:bg-pine-soft'}`;
+      });
+      renderSchedule();
+    }
+
+    function getCategoryBadgeClass(cat) {
+      const map = {
+        '课程与分享': 'bg-pine-soft text-pine',
+        '带动与歌唱': 'bg-amberwarm-soft text-amberwarm',
+        '早晚课与仪式': 'bg-purple-50 text-purple-700',
+        '团康与活动': 'bg-sky-50 text-sky-700',
+        '膳食与作息': 'bg-stone-100 text-stone-600'
+      };
+      return map[cat] || 'bg-gray-100 text-gray-600';
+    }
+
+    function renderSchedule() {
+      const container = document.getElementById('schedule-container');
+      const keyword = (document.getElementById('schedule-search').value || '').trim().toLowerCase();
+      const catFilter = document.getElementById('schedule-category').value;
+
+      const filtered = scheduleData.filter(item => {
+        if (currentScheduleDay !== 'all' && item.day !== currentScheduleDay) return false;
+        if (catFilter !== '全部' && item.category !== catFilter) return false;
+        if (keyword) {
+          const hay = `${item.time} ${item.title} ${item.venue} ${item.pic} ${item.note} ${item.category}`.toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-10 text-center border border-stonewarm text-gray-500 text-sm">
+            找不到符合条件的流程项目，请尝试更换筛选条件。
+          </div>`;
+        return;
+      }
+
+      // 按 Day 分组渲染
+      const days = ['Day 1', 'Day 2', 'Day 3'].filter(d => filtered.some(i => i.day === d));
+      // 若 CSV 中有其他 Day 名称也兼容
+      filtered.forEach(i => { if (!days.includes(i.day)) days.push(i.day); });
+
+      container.innerHTML = days.map(day => {
+        const rows = filtered.filter(i => i.day === day);
+        const daySub = day === 'Day 1' ? '报到入营 · 早晚课教唱 · 课程1' : day === 'Day 2' ? '早课带动 · 导师分享会 · 营火会与无尽灯' : '音乐赏析 · 分组彩排 · 学生呈现音乐会';
+        return `
+          <div class="bg-white rounded-3xl border border-stonewarm shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 bg-pine-soft/70 border-b border-stonewarm flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-1 rounded-lg bg-pine text-white text-xs font-bold">${escapeHtml(day)}</span>
+                <span class="text-xs sm:text-sm font-medium text-pine">${daySub}</span>
+              </div>
+              <span class="text-xs text-gray-500">共 ${rows.length} 个环节</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-warmbg/60 border-b border-stonewarm text-xs text-gray-500">
+                    <th class="py-3 px-4 font-medium w-20">时间</th>
+                    <th class="py-3 px-4 font-medium">节目 &amp; 细节</th>
+                    <th class="py-3 px-4 font-medium whitespace-nowrap">场地</th>
+                    <th class="py-3 px-4 font-medium whitespace-nowrap">负责导师 / PIC</th>
+                    <th class="py-3 px-4 font-medium">备注</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stonewarm/60">
+                  ${rows.map(r => `
+                    <tr class="hover:bg-warmbg/50 transition-colors">
+                      <td class="py-3 px-4 font-mono font-semibold text-pine whitespace-nowrap align-top">${escapeHtml(r.time)}</td>
+                      <td class="py-3 px-4 align-top">
+                        <div class="font-medium text-gray-800 leading-snug">${escapeHtml(r.title)}</div>
+                        <span class="inline-block mt-1 text-[11px] px-2 py-0.5 rounded-full font-medium ${getCategoryBadgeClass(r.category)}">${escapeHtml(r.category)}</span>
+                      </td>
+                      <td class="py-3 px-4 text-xs text-gray-600 whitespace-nowrap align-top">${escapeHtml(r.venue || '待定')}</td>
+                      <td class="py-3 px-4 text-xs font-medium text-gray-700 whitespace-nowrap align-top">${escapeHtml(r.pic || '待分配')}</td>
+                      <td class="py-3 px-4 text-xs text-gray-500 align-top">${escapeHtml(r.note || '-')}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 导师列表渲染与操作
+    function toggleMentorForm() {
+      document.getElementById('mentor-form').classList.toggle('hidden');
+    }
+
+    function renderMentors() {
+      const tbody = document.getElementById('mentors-tbody');
+      if (!mentorsData.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-gray-400 text-xs">暂无导师记录，点击右上角「+ 登记 / 新增导师」添加。</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = mentorsData.map(m => `
+        <tr class="hover:bg-warmbg/50">
+          <td class="py-3 px-3 font-medium text-gray-800">${escapeHtml(m.name)}</td>
+          <td class="py-3 px-3 text-xs text-gray-600">${escapeHtml(m.role)}</td>
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-1">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${m.d1 ? 'bg-pine text-white' : 'bg-gray-100 text-gray-400'}">D1</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${m.d2 ? 'bg-pine text-white' : 'bg-gray-100 text-gray-400'}">D2</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${m.d3 ? 'bg-pine text-white' : 'bg-gray-100 text-gray-400'}">D3</span>
+            </div>
+          </td>
+          <td class="py-3 px-3 text-xs text-gray-500">${escapeHtml(m.note || '-')}</td>
+          <td class="py-3 px-3 text-right">
+            <button type="button" onclick="deleteMentor(${m.id})" class="text-xs text-gray-400 hover:text-red-500 transition-colors">删除</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function addMentor(e) {
+      e.preventDefault();
+      const item = {
+        id: Date.now(),
+        name: document.getElementById('mentor-name').value.trim(),
+        role: document.getElementById('mentor-role').value.trim(),
+        d1: document.getElementById('mentor-d1').checked,
+        d2: document.getElementById('mentor-d2').checked,
+        d3: document.getElementById('mentor-d3').checked,
+        note: document.getElementById('mentor-note').value.trim()
+      };
+      mentorsData.push(item);
+      saveToStorage(STORAGE_KEYS.mentors, mentorsData);
+      renderMentors();
+      e.target.reset();
+      toggleMentorForm();
+      showToast('已登记导师资料');
+    }
+
+    function deleteMentor(id) {
+      mentorsData = mentorsData.filter(m => m.id !== id);
+      saveToStorage(STORAGE_KEYS.mentors, mentorsData);
+      renderMentors();
+      showToast('已移除该导师记录', '🗑️');
+    }
+
+    function exportMentorsCSV() {
+      const headers = ['导师姓名', '负责环节/专长', 'Day 1', 'Day 2', 'Day 3', '留宿/用餐备注'];
+      const rows = mentorsData.map(m => [m.name, m.role, m.d1 ? '出席' : '-', m.d2 ? '出席' : '-', m.d3 ? '出席' : '-', m.note || '']);
+      downloadCSV('2027雪邦佛曲营_导师名单.csv', headers, rows);
+    }
+
+    // =========================================================
+    // TAB 3: 各组进展与 KIV
+    // =========================================================
+    const PROGRESS_GROUPS = ['全部', '节目+课程', '秘书+财政', '膳食', '场地', '音响', '摄影', '宣传'];
+    const STATUS_CYCLE = ['进行中', 'KIV 待主办方确认', '待对接', '已完成'];
+
+    function getStatusBadgeStyle(status) {
+      if (status === '已完成') return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+      if (status === '进行中') return 'bg-pine-soft text-pine border-pine/25';
+      if (status === '待对接') return 'bg-sky-50 text-sky-700 border-sky-200';
+      return 'bg-amberwarm-soft text-amberwarm border-amberwarm/30';
+    }
+
+    function setProgressGroup(g) {
+      currentProgressGroup = g;
+      renderProgress();
+    }
+
+    function toggleProgressStatus(id) {
+      const item = progressData.find(p => p.id === id);
+      if (!item) return;
+      const idx = STATUS_CYCLE.indexOf(item.status);
+      item.status = STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length];
+      saveToStorage(STORAGE_KEYS.progress, progressData);
+      renderProgress();
+      showToast(`已更新状态为「${item.status}」`);
+    }
+
+    function renderProgress() {
+      // 渲染筛选按钮
+      const filterWrap = document.getElementById('progress-group-filters');
+      filterWrap.innerHTML = PROGRESS_GROUPS.map(g => {
+        const active = currentProgressGroup === g;
+        const label = g === '节目+课程' ? '节目+课程 [我方主责]' : (g === '全部' ? '全部组别' : `${g} [KIV]`);
+        return `
+          <button type="button" onclick="setProgressGroup('${g}')"
+                  class="px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${active ? 'bg-pine text-white shadow-sm' : 'bg-warmbg text-gray-700 hover:bg-pine-soft'}">
+            ${label}
+          </button>
+        `;
+      }).join('');
+
+      // 计算总体进度
+      const total = progressData.length || 1;
+      const done = progressData.filter(p => p.status === '已完成').length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('overall-progress-text').textContent = `${pct}% (${done}/${total})`;
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+
+      // 渲染表格
+      const filtered = currentProgressGroup === '全部' ? progressData : progressData.filter(p => p.group === currentProgressGroup);
+      const tbody = document.getElementById('progress-tbody');
+      tbody.innerHTML = filtered.map(p => `
+        <tr class="hover:bg-warmbg/50 transition-colors">
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg ${p.group === '节目+课程' ? 'bg-pine-soft text-pine' : 'bg-warmbg text-gray-700'}">${escapeHtml(p.group)}</span>
+          </td>
+          <td class="py-3.5 px-4 font-medium text-gray-800">${escapeHtml(p.task)}</td>
+          <td class="py-3.5 px-4 text-xs text-gray-600">${escapeHtml(p.detail)}</td>
+          <td class="py-3.5 px-4 text-xs font-mono text-gray-500 whitespace-nowrap">${escapeHtml(p.deadline || 'KIV')}</td>
+          <td class="py-3.5 px-4 text-xs text-gray-700 whitespace-nowrap">${escapeHtml(p.pic)}</td>
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            <button type="button" onclick="toggleProgressStatus(${p.id})" title="点击切换状态"
+                    class="px-3 py-1 rounded-full text-xs font-medium border transition-transform active:scale-95 ${getStatusBadgeStyle(p.status)}">
+              ${escapeHtml(p.status)}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================
+    // TAB 4: RFI & FAQ 提问与回复
+    // =========================================================
+    function setRfiFilter(f) {
+      currentRfiFilter = f;
+      document.querySelectorAll('.rfi-filter-btn').forEach(btn => {
+        const active = btn.dataset.rfiFilter === f;
+        btn.className = `rfi-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${active ? 'bg-pine text-white' : 'bg-warmbg text-gray-700 hover:bg-pine-soft'}`;
+      });
+      renderRfi();
+    }
+
+    function renderRfi() {
+      const list = document.getElementById('rfi-list');
+      const filtered = currentRfiFilter === '全部' ? rfiData : rfiData.filter(r => r.status === currentRfiFilter);
+      if (!filtered.length) {
+        list.innerHTML = `<div class="py-8 text-center text-gray-400 text-sm">当前筛选下暂无提问记录。</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(r => `
+        <div class="p-4 rounded-2xl border border-stonewarm bg-warmbg/40 hover:bg-warmbg/80 transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-white border border-stonewarm text-pine">${escapeHtml(r.group)}</span>
+              <span class="font-bold text-sm text-gray-800">${escapeHtml(r.topic)}</span>
+              <span class="text-xs text-gray-400">· 提问人：${escapeHtml(r.asker)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full ${r.status === '已解答' ? 'bg-emerald-100 text-emerald-700' : 'bg-amberwarm-soft text-amberwarm'}">
+                ${escapeHtml(r.status)}
+              </span>
+              <button type="button" onclick="openReplyModal(${r.id})" class="text-xs text-pine hover:underline font-medium">
+                ${r.reply ? '编辑回复' : '添加回复'}
+              </button>
+            </div>
+          </div>
+          <p class="text-sm text-gray-700 leading-relaxed">${escapeHtml(r.question)}</p>
+          ${r.reply ? `
+            <div class="mt-3 p-3 rounded-xl bg-white border-l-4 border-pine text-xs sm:text-sm text-gray-700">
+              <span class="font-bold text-pine">官方 / 筹委回复：</span>${escapeHtml(r.reply)}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    async function submitNewRfi(e) {
+      e.preventDefault();
+      const newItem = {
+        id: Date.now(),
+        group: document.getElementById('rfi-group').value,
+        asker: document.getElementById('rfi-asker').value.trim(),
+        topic: document.getElementById('rfi-topic').value.trim(),
+        question: document.getElementById('rfi-question').value.trim(),
+        reply: '',
+        status: '待回复'
+      };
+      rfiData.unshift(newItem);
+      saveToStorage(STORAGE_KEYS.rfi, rfiData);
+      renderRfi();
+      e.target.reset();
+
+      // 若已配置 Apps Script 接口，尝试同步提交
+      if (appConfig.appsScriptUrl && appConfig.appsScriptUrl.trim()) {
+        try {
+          await fetch(appConfig.appsScriptUrl.trim(), {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: 'rfi', ...newItem })
+          });
+          showToast('提问已保存并发送至 Google Sheet');
+          return;
+        } catch (err) {
+          console.warn('Apps Script 同步失败:', err);
+        }
+      }
+      showToast('提问已添加至列表（本地已保存）');
+    }
+
+    function openReplyModal(id) {
+      const item = rfiData.find(r => r.id === id);
+      if (!item) return;
+      document.getElementById('reply-rfi-id').value = id;
+      document.getElementById('reply-rfi-preview').innerHTML = `<strong>${escapeHtml(item.topic)}</strong><br/>${escapeHtml(item.question)}`;
+      document.getElementById('reply-text').value = item.reply || '';
+      const modal = document.getElementById('reply-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReplyModal() {
+      const modal = document.getElementById('reply-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveRfiReply(e) {
+      e.preventDefault();
+      const id = Number(document.getElementById('reply-rfi-id').value);
+      const replyText = document.getElementById('reply-text').value.trim();
+      const item = rfiData.find(r => r.id === id);
+      if (item) {
+        item.reply = replyText;
+        item.status = replyText ? '已解答' : '待回复';
+        saveToStorage(STORAGE_KEYS.rfi, rfiData);
+        renderRfi();
+      }
+      closeReplyModal();
+      showToast('回复已保存');
+    }
+
+    function exportRfiCSV() {
+      const headers = ['组别', '活动/事项', '提问人', '建议/提问', '回复', '状态'];
+      const rows = rfiData.map(r => [r.group, r.topic, r.asker, r.question, r.reply || '', r.status]);
+      downloadCSV('2027雪邦佛曲营_RFI提问记录.csv', headers, rows);
+    }
+
+    // =========================================================
+    // TAB 5: 和弦谱与教学资料
+    // =========================================================
+    function setChordCategory(cat) {
+      currentChordCategory = cat;
+      document.querySelectorAll('.chord-cat-btn').forEach(btn => {
+        const active = btn.dataset.chordCat === cat;
+        btn.className = `chord-cat-btn px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${active ? 'bg-pine text-white' : 'bg-warmbg text-gray-700 hover:bg-pine-soft'}`;
+      });
+      renderChords();
+    }
+
+    function renderChords() {
+      const grid = document.getElementById('chords-grid');
+      const kw = (document.getElementById('chord-search').value || '').trim().toLowerCase();
+      const filtered = chordsData.filter(c => {
+        if (currentChordCategory !== '全部' && c.category !== currentChordCategory) return false;
+        if (kw && !`${c.title} ${c.key} ${c.type} ${c.note}`.toLowerCase().includes(kw)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full py-8 text-center text-gray-400 text-sm">没有找到匹配的曲目资料。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => {
+        const hasUrl = Boolean(c.url && c.url.trim());
+        return `
+          <div class="p-4 rounded-2xl border border-stonewarm bg-warmbg/40 hover:bg-white card-hover flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-bold text-gray-800 text-sm leading-snug">🎵 ${escapeHtml(c.title)}</h4>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-amberwarm-soft text-amberwarm font-semibold shrink-0">Key: ${escapeHtml(c.key || '-')}</span>
+              </div>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-pine-soft text-pine font-medium">${escapeHtml(c.category)}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-stonewarm text-gray-600">${escapeHtml(c.type || '谱档')}</span>
+              </div>
+              <p class="text-xs text-gray-500 mt-2">${escapeHtml(c.note || '')}</p>
+            </div>
+            <div class="mt-3.5 pt-2.5 border-t border-stonewarm/60">
+              ${hasUrl
+                ? `<a href="${escapeAttr(c.url)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium bg-pine text-white hover:bg-pine-light transition-colors">打开 Google Drive 谱档 ↗</a>`
+                : `<button type="button" onclick="showToast('该曲目尚未上传链接，可在下方表单登记或同步 Google Sheet', '📄')" class="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium bg-white border border-stonewarm text-gray-500 hover:text-pine hover:border-pine transition-colors">待上传谱档链接</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addChordItem(e) {
+      e.preventDefault();
+      const item = {
+        id: Date.now(),
+        title: document.getElementById('chord-title').value.trim(),
+        category: document.getElementById('chord-cat').value,
+        key: document.getElementById('chord-key').value.trim() || '原调',
+        type: document.getElementById('chord-type').value.trim() || '和弦谱 PDF',
+        url: document.getElementById('chord-url').value.trim(),
+        note: document.getElementById('chord-note').value.trim()
+      };
+      chordsData.unshift(item);
+      saveToStorage(STORAGE_KEYS.chords, chordsData);
+      renderChords();
+      e.target.reset();
+      showToast(`已登记曲目「${item.title}」`);
+    }
+
+    function exportChordsCSV() {
+      const headers = ['曲名', '分类', '调性', '资料类型', 'Google Drive 链接', '备注'];
+      const rows = chordsData.map(c => [c.title, c.category, c.key, c.type, c.url || '', c.note || '']);
+      downloadCSV('2027雪邦佛曲营_和弦谱目录.csv', headers, rows);
+    }
+
+    // =========================================================
+    // 设置弹窗与 Google Sheet CSV 实时同步
+    // =========================================================
+    function openSettingsModal() {
+      document.getElementById('cfg-masterSheetUrl').value = appConfig.masterSheetUrl || '';
+      document.getElementById('cfg-masterDriveUrl').value = appConfig.masterDriveUrl || '';
+      document.getElementById('cfg-scheduleCsv').value = appConfig.scheduleCsv || '';
+      document.getElementById('cfg-mentorsCsv').value = appConfig.mentorsCsv || '';
+      document.getElementById('cfg-progressCsv').value = appConfig.progressCsv || '';
+      document.getElementById('cfg-rfiCsv').value = appConfig.rfiCsv || '';
+      document.getElementById('cfg-chordsCsv').value = appConfig.chordsCsv || '';
+      document.getElementById('cfg-appsScriptUrl').value = appConfig.appsScriptUrl || '';
+      document.getElementById('cfg-rfiFormUrl').value = appConfig.rfiFormUrl || '';
+
+      const driveWrap = document.getElementById('cfg-drive-inputs');
+      driveWrap.innerHTML = DRIVE_FOLDERS_META.map(f => `
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">${f.code} ${f.name}</label>
+          <input id="cfg-drive-${f.key}" type="url" value="${escapeAttr((appConfig.driveFolders && appConfig.driveFolders[f.key]) || '')}"
+                 placeholder="https://drive.google.com/..." class="w-full px-3 py-2 text-xs rounded-xl border border-stonewarm focus:outline-none focus:border-pine" />
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveSettings() {
+      appConfig.masterSheetUrl = document.getElementById('cfg-masterSheetUrl').value.trim();
+      appConfig.masterDriveUrl = document.getElementById('cfg-masterDriveUrl').value.trim();
+      appConfig.scheduleCsv = document.getElementById('cfg-scheduleCsv').value.trim();
+      appConfig.mentorsCsv = document.getElementById('cfg-mentorsCsv').value.trim();
+      appConfig.progressCsv = document.getElementById('cfg-progressCsv').value.trim();
+      appConfig.rfiCsv = document.getElementById('cfg-rfiCsv').value.trim();
+      appConfig.chordsCsv = document.getElementById('cfg-chordsCsv').value.trim();
+      appConfig.appsScriptUrl = document.getElementById('cfg-appsScriptUrl').value.trim();
+      appConfig.rfiFormUrl = document.getElementById('cfg-rfiFormUrl').value.trim();
+
+      DRIVE_FOLDERS_META.forEach(f => {
+        const el = document.getElementById('cfg-drive-' + f.key);
+        if (el) appConfig.driveFolders[f.key] = el.value.trim();
+      });
+
+      saveToStorage(STORAGE_KEYS.config, appConfig);
+      applyTopLinks();
+      renderDriveFolders();
+      closeSettingsModal();
+      showToast('设置已保存');
+    }
+
+    function applyTopLinks() {
+      const sheetEl = document.getElementById('top-sheet-link');
+      const driveEl = document.getElementById('top-drive-link');
+      const rfiFormEl = document.getElementById('rfi-gform-link');
+      sheetEl.href = appConfig.masterSheetUrl || '#';
+      driveEl.href = appConfig.masterDriveUrl || '#';
+      rfiFormEl.href = appConfig.rfiFormUrl || '#';
+    }
+
+    /**
+     * 完整 CSV 解析器（支持双引号包裹、字段内逗号及换行符）
+     */
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (c === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (c === '"') {
+            inQuotes = false;
+          } else {
+            field += c;
+          }
+        } else {
+          if (c === '"') {
+            inQuotes = true;
+          } else if (c === ',') {
+            row.push(field.trim());
+            field = '';
+          } else if (c === '\r' && next === '\n') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+            i++;
+          } else if (c === '\n' || c === '\r') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += c;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+      return rows.filter(r => r.some(cell => cell !== ''));
+    }
+
+    async function fetchCsvRows(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const txt = await res.text();
+      return parseCSV(txt);
+    }
+
+    async function syncAllFromSheets() {
+      let syncedCount = 0;
+      const tasks = [];
+
+      if (appConfig.scheduleCsv) {
+        tasks.push(fetchCsvRows(appConfig.scheduleCsv).then(rows => {
+          if (rows.length > 1) {
+            scheduleData = rows.slice(1).map(r => ({
+              day: r[0] || 'Day 1',
+              time: r[1] || '',
+              title: r[2] || '',
+              category: r[3] || '课程与分享',
+              venue: r[4] || '',
+              pic: r[5] || '',
+              note: r[6] || ''
+            })).filter(x => x.title);
+            syncedCount++;
+            const badge = document.getElementById('schedule-sync-badge');
+            badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> 已从 Google Sheet 实时同步`;
+          }
+        }).catch(err => console.warn('流程同步失败:', err)));
+      }
+
+      if (appConfig.mentorsCsv) {
+        tasks.push(fetchCsvRows(appConfig.mentorsCsv).then(rows => {
+          if (rows.length > 1) {
+            mentorsData = rows.slice(1).map((r, idx) => ({
+              id: Date.now() + idx,
+              name: r[0] || '',
+              role: r[1] || '',
+              d1: /是|yes|true|1|出席/i.test(r[2] || ''),
+              d2: /是|yes|true|1|出席/i.test(r[3] || ''),
+              d3: /是|yes|true|1|出席/i.test(r[4] || ''),
+              note: r[5] || ''
+            })).filter(x => x.name);
+            saveToStorage(STORAGE_KEYS.mentors, mentorsData);
+            syncedCount++;
+          }
+        }).catch(err => console.warn('导师同步失败:', err)));
+      }
+
+      if (appConfig.progressCsv) {
+        tasks.push(fetchCsvRows(appConfig.progressCsv).then(rows => {
+          if (rows.length > 1) {
+            progressData = rows.slice(1).map((r, idx) => ({
+              id: Date.now() + idx,
+              group: r[0] || '节目+课程',
+              task: r[1] || '',
+              detail: r[2] || '',
+              deadline: r[3] || 'KIV',
+              pic: r[4] || '',
+              status: r[5] || '进行中'
+            })).filter(x => x.task);
+            saveToStorage(STORAGE_KEYS.progress, progressData);
+            syncedCount++;
+          }
+        }).catch(err => console.warn('进展同步失败:', err)));
+      }
+
+      if (appConfig.rfiCsv) {
+        tasks.push(fetchCsvRows(appConfig.rfiCsv).then(rows => {
+          if (rows.length > 1) {
+            rfiData = rows.slice(1).map((r, idx) => ({
+              id: Date.now() + idx,
+              group: r[0] || '总体统筹',
+              topic: r[1] || '',
+              asker: r[2] || '筹委',
+              question: r[3] || '',
+              reply: r[4] || '',
+              status: r[5] || (r[4] ? '已解答' : '待回复')
+            })).filter(x => x.question);
+            saveToStorage(STORAGE_KEYS.rfi, rfiData);
+            syncedCount++;
+          }
+        }).catch(err => console.warn('RFI同步失败:', err)));
+      }
+
+      if (appConfig.chordsCsv) {
+        tasks.push(fetchCsvRows(appConfig.chordsCsv).then(rows => {
+          if (rows.length > 1) {
+            chordsData = rows.slice(1).map((r, idx) => ({
+              id: Date.now() + idx,
+              title: r[0] || '',
+              category: r[1] || '早晚课佛曲',
+              key: r[2] || '原调',
+              type: r[3] || '和弦谱',
+              url: r[4] || '',
+              note: r[5] || ''
+            })).filter(x => x.title);
+            saveToStorage(STORAGE_KEYS.chords, chordsData);
+            syncedCount++;
+          }
+        }).catch(err => console.warn('和弦谱同步失败:', err)));
+      }
+
+      if (!tasks.length) {
+        showToast('尚未填写任何 Google Sheet CSV 链接，当前使用内置数据', 'ℹ️');
+        return;
+      }
+
+      showToast('正在从 Google Sheet 同步数据...', '🔄');
+      await Promise.all(tasks);
+      renderSchedule();
+      renderMentors();
+      renderProgress();
+      renderRfi();
+      renderChords();
+      showToast(syncedCount > 0 ? `成功同步 ${syncedCount} 个数据表` : '同步未获取到数据，请检查 CSV 链接是否已公开', syncedCount > 0 ? '✅' : '⚠️');
+    }
+
+    // =========================================================
+    // 工具函数：CSV 导出与安全转义
+    // =========================================================
+    function downloadCSV(filename, headers, rows) {
+      const escapeCell = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const csvContent = '\uFEFF' + [headers.map(escapeCell).join(','), ...rows.map(r => r.map(escapeCell).join(','))].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`已导出 ${filename}`, '⬇️');
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    // =========================================================
+    // 页面初始化
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTopLinks();
+      renderDriveFolders();
+      renderSchedule();
+      renderMentors();
+      renderProgress();
+      renderRfi();
+      renderChords();
+      // 若 DEFAULT_CONFIG 或缓存中已有 CSV 链接，自动静默同步一次
+      if (appConfig.scheduleCsv || appConfig.mentorsCsv || appConfig.progressCsv || appConfig.rfiCsv || appConfig.chordsCsv) {
+        syncAllFromSheets();
+      }
+    });
+  </script>
+</body>
+</html>
